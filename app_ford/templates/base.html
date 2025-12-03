@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}Ford México{% endblock %}</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ESTILOS PERSONALIZADOS -->
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f9f9f9; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* NAVBAR FORD */
+        .navbar-ford {
+            background-color: #003478;
+            padding: 15px 0;
+        }
+        .navbar-ford .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+        .navbar-ford .nav-link:hover {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        /* --- ESTILOS DE BOTONES (Necesario para que no falle el diseño) --- */
+        .btn-custom {
+            display: inline-block; padding: 8px 20px; border-radius: 5px; text-decoration: none;
+            font-weight: bold; color: white !important; transition: 0.3s; border: none; cursor: pointer; font-size: 14px; text-align: center;
+        }
+        .btn-custom:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        
+        .btn-blue { background-color: #003478; }
+        .btn-green { background-color: #28a745; }
+        .btn-red { background-color: #dc3545; }
+        .btn-gray { background-color: #6c757d; }
+        .btn-black { background-color: #333; }
+        .btn-sm { padding: 5px 10px; font-size: 12px; }
+        .btn-lg { padding: 15px 30px; font-size: 18px; }
+        .btn-block { display: block; width: 100%; }
+
+        /* --- ESTILOS DE IMÁGENES ELEGANTES (CARDS) --- */
+        .card {
+            background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            width: 300px; padding: 0; text-align: left; overflow: hidden;
+            transition: transform 0.3s ease; display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        
+        .card-img-container { width: 100%; height: 200px; background: #f0f0f0; overflow: hidden; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .card:hover img { transform: scale(1.05); }
+
+        .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card h3 { margin: 0 0 10px 0; color: #003478; font-size: 18px; }
+        .card p { color: #666; font-size: 13px; margin-bottom: 10px; }
+        .card .price { font-size: 20px; font-weight: bold; color: #333; margin-top: auto; padding-top: 10px; }
+        .card-actions { display: flex; gap: 10px; margin-top: 15px; }
+        
+        /* Grid container para alinear las cards */
+        .grid-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-ford">
+        <div class="container-fluid container">
+
+            <!-- LOGO (Usamos URL externa para asegurar que se vea) -->
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg" width="60" alt="Ford Logo">
+                <span style="color: white; font-weight: bold; margin-left: 10px;">FORD MEXICO</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navFord">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navFord">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- CORRECCIÓN DE URLs DEL CATÁLOGO -->
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' 'suv' %}">SUVs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' 'deportivo' %}">Deportivos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalogo' 'pickup' %}">Pick Up</a></li>
+                    <li class="nav-item"><a class="nav-link" style="color: #ffc107 !important;" href="{% url 'catalogo' '100anios' %}">100 Años Ford</a></li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    {% if user.is_authenticated %}
+
+                        <!-- PERFIL -->
+                        <li class="nav-item">
+                            <a href="{% url 'perfil_usuario' %}" class="nav-link">
+                                👤 Hola, {{ user.username }}
+                            </a>
+                        </li>
+
+                        <!-- ADMIN (Solo si es staff) -->
+                        {% if user.is_staff or user.is_superuser %}
+                        <li class="nav-item">
+                            <a class="btn-custom btn-black btn-sm" href="{% url 'panel_gestion' %}" style="margin: 0 10px;">
+                                ⚙ Gestión
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        <!-- CARRITO -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'ver_carrito' %}" style="font-size: 1.2rem;">🛒</a>
+                        </li>
+
+                        <!-- LOGOUT -->
+                        <li class="nav-item">
+                            <a class="btn-custom btn-red btn-sm" href="{% url 'logout' %}" style="margin-left: 10px;">Salir</a>
+                        </li>
+
+                    {% else %}
+
+                        <!-- LOGIN -->
+                        <li class="nav-item">
+                            <a class="btn-custom btn-blue" href="{% url 'login' %}">🔐 Iniciar sesión</a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO (Corrección de bloque 'content') -->
+    <div class="container mt-4 mb-5" style="flex: 1;">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-white py-3" style="background: #222; margin-top: auto;">
+        <p class="mb-0">© 2025 Ford México — Proyecto Escolar Django</p>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

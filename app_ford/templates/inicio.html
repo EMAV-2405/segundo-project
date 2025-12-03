@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ESTILOS ESPECÍFICOS PARA ESTA PÁGINA -->
+<style>
+    /* Estilo de la Portada Principal */
+    .hero-section {
+        text-align: center; 
+        padding: 50px 20px;
+    }
+    
+    /* Estilos de la Nueva Sección de Información */
+    .info-section {
+        padding: 40px 20px;
+        text-align: center;
+        background-color: white; /* Fondo blanco limpio */
+        margin-bottom: 50px;
+    }
+
+    .info-header h2 { font-size: 32px; color: #444; margin-bottom: 10px; font-weight: normal; }
+    .info-header p { font-size: 18px; color: #777; font-weight: 300; max-width: 700px; margin: 0 auto; line-height: 1.4; }
+    
+    .info-title { font-size: 28px; color: #555; margin-top: 40px; margin-bottom: 40px; font-weight: 400; }
+
+    /* Grid de Iconos */
+    .features-grid {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .feature-item {
+        width: 220px;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .feature-item img {
+        width: 70px; /* Tamaño del icono */
+        height: 70px;
+        margin-bottom: 15px;
+        object-fit: contain;
+    }
+
+    .feature-item h4 { color: #0076b6; font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+    .feature-item p { color: #666; font-size: 13px; line-height: 1.4; }
+
+    /* Sección de Llamado a Revisión */
+    .recall-section h3 { font-size: 26px; color: #555; font-weight: 400; margin-bottom: 20px; }
+    
+    /* Botón Azul Claro (Cyan) */
+    .btn-cyan {
+        background-color: #2d96cd; /* Color exacto de la imagen */
+        color: white !important;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+    .btn-cyan:hover { background-color: #237cad; }
+
+</style>
+
+<!-- 1. SECCIÓN PORTADA (LO QUE YA TENÍAS) -->
+<div class="hero-section">
+    <h1 style="color: #003478; font-size: 40px; font-weight: bold; margin-bottom: 20px;">NUEVOS MODELOS</h1>
+    
+    <img src="https://alcf.s3.us-west-1.amazonaws.com/_custom/2025/ford/mustang-gtd/cq5dam.web.2160.2160-removebg-preview.png" 
+         alt="Portada Ford" 
+         style="width: 90%; max-width: 1000px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+    
+    <br><br>
+    
+    <a href="{% url 'catalogo' 'deportivo' %}" class="btn-custom btn-blue btn-lg">
+        VER MODELOS 2024
+    </a>
+</div>
+
+<!-- 2. NUEVA SECCIÓN: SERVICIOS Y FINANCIAMIENTO (TIPO FORD) -->
+<div class="info-section">
+    
+    <div class="info-header">
+        <h2>Ford de México</h2>
+        <p>
+            Nuevos Autos, Camionetas SUV y Camiones en Venta, <br>
+            la mejor Tecnología y Seguridad para tu estilo de vida
+        </p>
+    </div>
+
+    <h3 class="info-title">Estrena el Auto o Camioneta Ford que siempre has deseado</h3>
+
+    <!-- ÍCONOS -->
+    <div class="features-grid">
+        
+        <!-- Icono 1: Cotízalos -->
+        <div class="feature-item">
+            <!-- Icono de etiqueta de precio azul -->
+            <img src="https://img.icons8.com/external-kiranshastry-solid-kiranshastry/64/2d96cd/external-tag-interface-kiranshastry-solid-kiranshastry.png" alt="Cotizar">
+            <h4>Cotízalos</h4>
+            <p>Configura y recibe información del auto que deseas.</p>
+        </div>
+
+        <!-- Icono 2: Financiamiento -->
+        <div class="feature-item">
+            <!-- Icono de documento/dinero -->
+            <img src="https://img.icons8.com/ios-filled/100/2d96cd/signing-a-document.png" alt="Financiamiento">
+            <h4>Financiamiento</h4>
+            <p>Descubre Planes y Opciones de Compra.</p>
+        </div>
+
+        <!-- Icono 3: Distribuidor -->
+        <div class="feature-item">
+            <!-- Icono de mapa -->
+            <img src="https://img.icons8.com/ios-filled/100/2d96cd/map-pin.png" alt="Ubicación">
+            <h4>Localiza tu Distribuidor</h4>
+            <p>Encuentra tu Distribuidor Autorizado Ford más cercano.</p>
+        </div>
+
+        <!-- Icono 4: Servicio -->
+        <div class="feature-item">
+            <!-- Icono de calendario/herramienta -->
+            <img src="https://img.icons8.com/ios-filled/100/2d96cd/service.png" alt="Servicio">
+            <h4>Cita de Servicio</h4>
+            <p>Agenda una Cita para el mantenimiento de tu auto.</p>
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN DE REVISIÓN -->
+    <div class="recall-section">
+        <h3>Entérate si tu Vehículo tiene Llamado a Revisión</h3>
+        <!-- Este botón no lleva a ningún lado real, es estético -->
+        <a href="#" class="btn-cyan">Más información</a>
+    </div>
+
+</div>
+
+{% endblock %}
